@@ -1,8 +1,11 @@
 [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
 
-PATH=~/bin:~/.local/bin:$PATH
-
 if [ -z "$TMUX" ] && [ -z "$SSH_CONNECTION" ]; then
+	if [ -d "$HOME/go/bin" ]; then
+		PATH=~/go/bin:$PATH
+	fi
+	PATH=~/bin:~/.local/bin:$PATH
+
 	[ -d "$HOME/.bash_profile.d" ] && {
 		for f in "$HOME/.bash_profile.d"/*; do
 			[ -x "$f" ] && "$f"
